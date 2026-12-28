@@ -4,6 +4,10 @@ import pandas as pd
 import joblib
 from pathlib import Path
 import streamlit.components.v1 as components
+import sklearn
+import numpy as np
+import scipy
+
 
 # Import custom model class before loading pickle
 from networksecurity.utils.main_utils.ml_utils.model.estimator import NetworkModel
@@ -26,6 +30,13 @@ st.write(
     "Upload network security data or use the existing test.csv "
     "to perform batch predictions."
 )
+
+st.write("### Environment Diagnostics")
+st.write("scikit-learn:", sklearn.__version__)
+st.write("NumPy:", np.__version__)
+st.write("Pandas:", pd.__version__)
+st.write("SciPy:", scipy.__version__)
+st.write("Joblib:", joblib.__version__)
 
 
 # --------------------------------------------------
@@ -330,9 +341,9 @@ if input_data is not None:
 
         except Exception as e:
 
-            st.error(
-                f"Prediction Error: {str(e)}"
-            )
+            
+            st.error(f"Prediction Error: {str(e)}")
+            st.exception(e)
 
 else:
 
